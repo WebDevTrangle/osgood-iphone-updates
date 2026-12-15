@@ -1,5 +1,5 @@
     (() => {
-      // osg-v:2.12a
+      // osg-v:2.9b
       if (window.__osgSound) return; window.__osgSound = 1;
       if (!/^\/artifact\//.test(location.pathname)) return;
       // The app shows ONLY Osgood's page: everything claude.ai draws (top bar, buttons, the speaker
@@ -13,9 +13,8 @@
         html.osg-only iframe,
         html.osg-only [role=dialog], html.osg-only [role=dialog] *,
         html.osg-only [role=alertdialog], html.osg-only [role=alertdialog] * { visibility: visible !important; }
-        html.osg-only .osg-sound { visibility: visible !important; opacity: 1 !important; position: fixed !important; margin: 0 !important; transform: none !important; z-index: 2147483647 !important; background: transparent !important; box-shadow: none !important; border-color: transparent !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; max-height: none !important; pointer-events: auto !important; }
-        html.osg-only .osg-sound * { visibility: visible !important; opacity: 1 !important; }
-        html.osg-only .osg-anc { visibility: visible !important; background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+        html.osg-only .osg-sound { visibility: visible !important; opacity: 0.011 !important; position: fixed !important; margin: 0 !important; transform: none !important; z-index: 2147483647 !important; background: transparent !important; box-shadow: none !important; border-color: transparent !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; max-height: none !important; pointer-events: auto !important; }
+        html.osg-only .osg-sound * { visibility: visible !important; opacity: 0 !important; }
       `;
       const add = () => {
         // claude.ai's security policy blocks added <style> tags; a constructed style sheet is allowed.
@@ -27,12 +26,7 @@
       const post = x => { try { window.webkit.messageHandlers.osgoodAudio.postMessage(Object.assign({ ev: 'sound_btn', host: location.host }, x)); } catch (e) {} };
       const SEL = 'button,[role=button],[role=switch],[role=checkbox]';
       const label = el => [el.getAttribute('aria-label'), el.getAttribute('title'), el.getAttribute('data-testid')].filter(Boolean).join(' ').trim().slice(0, 80);
-      const isSound = el => /read aloud|unmute|\bmute\b|sound|\bstop\b|pause|speaking|playing|voice/i.test(label(el));
-      // 2.12a: claude.ai only talks while its own controls are on screen. They are drawn fully visible, but only
-      // under the app's solid black bottom bar (the app draws over the page there), so Trangle never sees them.
-      const isToggle = el => /^(un)?mute read aloud/i.test(label(el));
-      const seen = new Set();
-      const logCtl = () => { for (const el of document.querySelectorAll(SEL)) { const l = label(el) || (el.textContent || '').trim().slice(0, 40); if (!l || seen.has(l) || seen.size > 60) continue; seen.add(l); post({ ev: 'ctl', label: l, vis: !!(el.checkVisibility && el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) }); } };
+      const isSound = el => /read aloud|unmute|\bmute\b|sound/i.test(label(el));
       let lastLog = '';
       // The page reports where its "Speak replies" control is (inside the Osgood frame); the switch is laid
       // exactly over it. With no report, or the control scrolled out of view, the switch is parked off-screen.
@@ -63,22 +57,16 @@
         for (const el of document.querySelectorAll(SEL)) {
           if (!isSound(el) || el.closest('[role=dialog],[role=alertdialog]')) continue;
           el.classList.add('osg-sound');
-          for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) a.classList.add('osg-anc');
-          // The sound switch goes on the Speak replies spot; any other audio control (Stop, Pause) goes under the
-          // right side of the bar, where the bar swallows taps.
-          const tog = isToggle(el);
-          const bx = tog ? tl : innerWidth - 58, by = tog ? tt : innerHeight - 61, bw = tog ? W : 48, bh = tog ? H : 44;
           // Set the box, then correct for any ancestor that shifts "fixed" positioning.
-          let l = bx, t = by;
+          let l = tl, t = tt;
           for (let i = 0; i < 3; i++) {
             el.style.setProperty('left', l + 'px', 'important'); el.style.setProperty('top', t + 'px', 'important');
             el.style.setProperty('right', 'auto', 'important'); el.style.setProperty('bottom', 'auto', 'important');
-            el.style.setProperty('width', bw + 'px', 'important'); el.style.setProperty('height', bh + 'px', 'important');
-            const r = el.getBoundingClientRect(); const dx = bx - r.left, dy = by - r.top;
+            el.style.setProperty('width', W + 'px', 'important'); el.style.setProperty('height', H + 'px', 'important');
+            const r = el.getBoundingClientRect(); const dx = tl - r.left, dy = tt - r.top;
             if (Math.abs(dx) < 1 && Math.abs(dy) < 1) break;
             l += dx; t += dy;
           }
-          if (!tog) continue;
           const on = /^mute read aloud/i.test(label(el));
           if (on !== lastOn) { lastOn = on; post({ ev: 'sound_state', on }); }
           const r = el.getBoundingClientRect();
@@ -87,7 +75,7 @@
         }
       };
       window.__osgPlace = place;
-      const scan = () => { add(); place(); logCtl(); };
+      const scan = () => { add(); place(); };
       setTimeout(scan, 0);
       new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label', 'aria-pressed', 'aria-checked', 'title'] });
       addEventListener('resize', () => setTimeout(scan, 200));
