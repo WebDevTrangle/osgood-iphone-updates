@@ -1,13 +1,12 @@
     (() => {
-      // osg-v:2.7a
+      // osg-v:2.7b
       if (window.__osgSound) return; window.__osgSound = 1;
       if (!/^\/artifact\//.test(location.pathname)) return;
       // The app shows ONLY Osgood's page: everything claude.ai draws (top bar, buttons, the speaker
       // circle) is made invisible. claude.ai's permission dialogs stay visible.
       // claude.ai plays Claude's voice only after a REAL tap on its "Unmute read aloud" button, so that
-      // button (invisible) is moved exactly on top of Osgood's "Speak replies" pill at the bottom center
-      // of the page: tapping Speak replies IS that tap. Page pill: 170 x 44, 12 px above the page bottom.
-      const PW = 170, PH = 44, PB = 12;
+      // button (invisible) is laid exactly over Osgood's own "Speak replies" control, wherever the page has
+      // it: tapping Speak replies IS that tap.
       const css = `
         html.osg-only, html.osg-only body { background: #000 !important; }
         html.osg-only body * { visibility: hidden !important; }
@@ -29,10 +28,24 @@
       const label = el => [el.getAttribute('aria-label'), el.getAttribute('title'), el.getAttribute('data-testid')].filter(Boolean).join(' ').trim().slice(0, 80);
       const isSound = el => /read aloud|unmute|\bmute\b|sound/i.test(label(el));
       let lastLog = '';
+      // The page reports where its "Speak replies" control is (inside the Osgood frame); the switch is laid
+      // exactly over it. With no report, or the control scrolled out of view, the switch is parked off-screen.
+      let pill = null;
+      addEventListener('message', e => {
+        const d = e.data && e.data.osgoodPill; if (!d) return;
+        let h = ''; try { h = new URL(e.origin).host; } catch (x) {}
+        if (!/\.claudeusercontent\.com$/.test(h)) return;
+        pill = d; place();
+      });
       const place = () => {
         const f = document.querySelector('iframe'); if (!f) return;
         const fb = f.getBoundingClientRect(); if (!fb.width || !fb.height) return;
-        const tl = Math.round(fb.left + fb.width / 2 - PW / 2), tt = Math.round(fb.bottom - PB - PH);
+        let tl = -2000, tt = -2000, W = 46, H = 38;
+        if (pill && pill.w > 8 && pill.h > 8) {
+          const k = pill.vw ? fb.width / pill.vw : 1;
+          const x = fb.left + pill.x * k, y = fb.top + pill.y * k, w = pill.w * k, hh = pill.h * k;
+          if (y >= fb.top && y + hh <= fb.bottom && x >= fb.left && x + w <= fb.right) { tl = Math.round(x); tt = Math.round(y); W = Math.round(w); H = Math.round(hh); }
+        }
         for (const el of document.querySelectorAll(SEL)) {
           if (!isSound(el) || el.closest('[role=dialog],[role=alertdialog]')) continue;
           el.classList.add('osg-sound');
@@ -41,14 +54,14 @@
           for (let i = 0; i < 3; i++) {
             el.style.setProperty('left', l + 'px', 'important'); el.style.setProperty('top', t + 'px', 'important');
             el.style.setProperty('right', 'auto', 'important'); el.style.setProperty('bottom', 'auto', 'important');
-            el.style.setProperty('width', PW + 'px', 'important'); el.style.setProperty('height', PH + 'px', 'important');
+            el.style.setProperty('width', W + 'px', 'important'); el.style.setProperty('height', H + 'px', 'important');
             const r = el.getBoundingClientRect(); const dx = tl - r.left, dy = tt - r.top;
             if (Math.abs(dx) < 1 && Math.abs(dy) < 1) break;
             l += dx; t += dy;
           }
           const r = el.getBoundingClientRect();
-          const msg = label(el) + '|' + Math.round(r.left) + ',' + Math.round(r.top) + ',' + Math.round(r.width) + 'x' + Math.round(r.height) + '|want ' + tl + ',' + tt;
-          if (msg !== lastLog) { lastLog = msg; post({ label: label(el), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), wantX: tl, wantY: tt, frame: [Math.round(fb.left), Math.round(fb.top), Math.round(fb.width), Math.round(fb.height)].join(',') }); }
+          const msg = label(el) + '|' + Math.round(r.left) + ',' + Math.round(r.top) + ',' + Math.round(r.width) + 'x' + Math.round(r.height);
+          if (msg !== lastLog && tl > -2000) { lastLog = msg; post({ label: label(el), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), wantX: tl, wantY: tt }); }
         }
       };
       const scan = () => { add(); place(); };
