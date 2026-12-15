@@ -1,0 +1,27 @@
+{
+  "name": "Osgood",
+  "identifier": "com.hostetler.osgood.source",
+  "subtitle": "Updates for the Osgood iPhone app",
+  "iconURL": "https://raw.githubusercontent.com/WebDevTrangle/osgood-iphone-updates/main/icon.png",
+  "tintColor": "C7FF3D",
+  "apps": [
+    {
+      "name": "Osgood",
+      "bundleIdentifier": "com.hostetler.osgood",
+      "developerName": "Trangle",
+      "subtitle": "Voice for the Osgood hub",
+      "localizedDescription": "Osgood with a hands-free mic, the Chris wake word and spoken replies.",
+      "iconURL": "https://raw.githubusercontent.com/WebDevTrangle/osgood-iphone-updates/main/icon.png",
+      "tintColor": "C7FF3D",
+      "versions": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSMicrophoneUsageDescription": "Osgood listens so you can talk to it.",
+          "NSSpeechRecognitionUsageDescription": "Osgood turns what you say into text for Ask Osgood."
+        }
+      }
+    }
+  ],
+  "news": []
+}
