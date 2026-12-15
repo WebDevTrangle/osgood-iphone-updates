@@ -15,6 +15,15 @@
       "tintColor": "C7FF3D",
       "versions": [
         {
+          "version": "2.1",
+          "buildVersion": "12",
+          "date": "2026-12-15T20:24:27Z",
+          "downloadURL": "https://github.com/WebDevTrangle/osgood-iphone-updates/releases/download/v2.1/Osgood.ipa",
+          "size": 335869,
+          "minOSVersion": "17.0",
+          "localizedDescription": "Osgood 2.1: reliable mic after Osgood speaks, real error messages, recovers after calls, Siri and AirPods, battery saver"
+        },
+        {
           "version": "2.0",
           "buildVersion": "11",
           "date": "2026-12-15T19:54:11Z",
@@ -76,10 +85,10 @@
           "NSSpeechRecognitionUsageDescription": "Osgood turns what you say into text for Ask Osgood."
         }
       },
-      "version": "2.0",
-      "versionDate": "2026-12-15T19:54:11Z",
-      "downloadURL": "https://github.com/WebDevTrangle/osgood-iphone-updates/releases/download/v2.0/Osgood.ipa",
-      "size": 328304
+      "version": "2.1",
+      "versionDate": "2026-12-15T20:24:27Z",
+      "downloadURL": "https://github.com/WebDevTrangle/osgood-iphone-updates/releases/download/v2.1/Osgood.ipa",
+      "size": 335869
     }
   ],
   "news": []
