@@ -13,14 +13,28 @@
       "localizedDescription": "Osgood with a hands-free mic, the Chris wake word and spoken replies.",
       "iconURL": "https://raw.githubusercontent.com/WebDevTrangle/osgood-iphone-updates/main/icon.png",
       "tintColor": "C7FF3D",
-      "versions": [],
+      "versions": [
+        {
+          "version": "1.5",
+          "buildVersion": "6",
+          "date": "2026-12-15T18:44:51Z",
+          "downloadURL": "https://github.com/WebDevTrangle/osgood-iphone-updates/releases/download/v1.5/Osgood.ipa",
+          "size": 308585,
+          "minOSVersion": "17.0",
+          "localizedDescription": "Osgood 1.5"
+        }
+      ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
           "NSMicrophoneUsageDescription": "Osgood listens so you can talk to it.",
           "NSSpeechRecognitionUsageDescription": "Osgood turns what you say into text for Ask Osgood."
         }
-      }
+      },
+      "version": "1.5",
+      "versionDate": "2026-12-15T18:44:51Z",
+      "downloadURL": "https://github.com/WebDevTrangle/osgood-iphone-updates/releases/download/v1.5/Osgood.ipa",
+      "size": 308585
     }
   ],
   "news": []
