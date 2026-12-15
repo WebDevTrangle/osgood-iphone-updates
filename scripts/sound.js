@@ -1,5 +1,5 @@
     (() => {
-      // osg-v:2.8a
+      // osg-v:2.8b
       if (window.__osgSound) return; window.__osgSound = 1;
       if (!/^\/artifact\//.test(location.pathname)) return;
       // The app shows ONLY Osgood's page: everything claude.ai draws (top bar, buttons, the speaker
@@ -30,7 +30,7 @@
       let lastLog = '';
       // The page reports where its "Speak replies" control is (inside the Osgood frame); the switch is laid
       // exactly over it. With no report, or the control scrolled out of view, the switch is parked off-screen.
-      let pill = null, lastOn = null;
+      let pill = null, lastOn = null, lastSrc = 'x';
       addEventListener('message', e => {
         const d = e.data && e.data.osgoodPill; if (!d) return;
         let h = ''; try { h = new URL(e.origin).host; } catch (x) {}
@@ -41,7 +41,11 @@
         const f = document.querySelector('iframe'); if (!f) return;
         const fb = f.getBoundingClientRect(); if (!fb.width || !fb.height) return;
         let tl = -2000, tt = -2000, W = 46, H = 38;
-        const T = window.__osgTarget;
+        // The app's bottom bar (2.8+) is 78 tall at the bottom of the page view; its Speak replies spot is
+        // 112 x 44, 10 from the left, centered in the bar. Use the app's own report when it arrives,
+        // otherwise this fixed spot.
+        const T = (window.__osgTarget && window.__osgTarget.w > 8) ? window.__osgTarget : { x: 10, y: innerHeight - 61, w: 112, h: 44, fixed: 1 };
+        if (T.fixed !== lastSrc) { lastSrc = T.fixed; post({ ev: 'target_src', src: T.fixed ? 'fixed' : 'app', ih: innerHeight, iw: innerWidth }); }
         if (T && T.w > 8 && T.h > 8) {
           // 2.8+: the app's own "Speak replies" spot in the bottom bar (page coordinates).
           tl = T.x; tt = T.y; W = T.w; H = T.h;
