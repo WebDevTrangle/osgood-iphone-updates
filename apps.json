@@ -15,6 +15,15 @@
       "tintColor": "C7FF3D",
       "versions": [
         {
+          "version": "2.23",
+          "buildVersion": "34",
+          "date": "2026-12-19T19:50:51Z",
+          "downloadURL": "https://github.com/WebDevTrangle/osgood-iphone-updates/releases/download/v2.23/Osgood.ipa",
+          "size": 478658,
+          "minOSVersion": "17.0",
+          "localizedDescription": "Osgood 2.23"
+        },
+        {
           "version": "2.22",
           "buildVersion": "33",
           "date": "2026-12-19T19:37:07Z",
@@ -256,10 +265,10 @@
           "NSSpeechRecognitionUsageDescription": "Osgood turns what you say into text for Ask Osgood."
         }
       },
-      "version": "2.22",
-      "versionDate": "2026-12-19T19:37:07Z",
-      "downloadURL": "https://github.com/WebDevTrangle/osgood-iphone-updates/releases/download/v2.22/Osgood.ipa",
-      "size": 476912
+      "version": "2.23",
+      "versionDate": "2026-12-19T19:50:51Z",
+      "downloadURL": "https://github.com/WebDevTrangle/osgood-iphone-updates/releases/download/v2.23/Osgood.ipa",
+      "size": 478658
     }
   ],
   "news": []
